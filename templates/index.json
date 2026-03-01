@@ -1,75 +1,128 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "premium_homepage": {
+      "type": "premium-homepage",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "category_1": {
+          "type": "category",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "category_name": "Chronograph"
           }
         },
-        "button": {
-          "type": "buttons",
+        "category_2": {
+          "type": "category",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "category_name": "Minimalist"
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "category_name": "Automatic"
+          }
+        },
+        "category_4": {
+          "type": "category",
+          "settings": {
+            "category_name": "Limited Edition"
+          }
+        },
+        "promise_1": {
+          "type": "promise",
+          "settings": {
+            "promise_icon": "shipping",
+            "promise_title": "Free Shipping",
+            "promise_description": "On orders above ₹5,000"
+          }
+        },
+        "promise_2": {
+          "type": "promise",
+          "settings": {
+            "promise_icon": "warranty",
+            "promise_title": "2-Year Warranty",
+            "promise_description": "Official manufacturer warranty"
+          }
+        },
+        "promise_3": {
+          "type": "promise",
+          "settings": {
+            "promise_icon": "return",
+            "promise_title": "Easy Returns",
+            "promise_description": "30-day hassle-free returns"
+          }
+        },
+        "promise_4": {
+          "type": "promise",
+          "settings": {
+            "promise_icon": "authentic",
+            "promise_title": "100% Authentic",
+            "promise_description": "Every watch is genuine"
+          }
+        },
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "video_title": "Wristoza Blue Nova Review"
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "video_title": "Classic Pro Unboxing"
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "video_title": "Luxury Collection Showcase"
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "video_title": "Carbon Black Deep Dive"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "category_1",
+        "category_2",
+        "category_3",
+        "category_4",
+        "promise_1",
+        "promise_2",
+        "promise_3",
+        "promise_4",
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
-      }
-    },
-    "featured_collection": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "hero_badge": "PREMIUM COLLECTION",
+        "hero_heading": "Timeless Precision, Modern Elegance",
+        "hero_subtext": "Discover our curated collection of luxury timepieces — where every second is a masterpiece",
+        "hero_button_text": "SHOP NOW",
+        "hero_button_link": "shopify:\/\/collections\/all",
+        "categories_heading": "Shop By Categories",
+        "trending_heading": "Trending Now",
+        "trending_subtitle": "Curated just for you!",
+        "trending_collection": "all",
+        "promo_label": "LIMITED EDITION",
+        "promo_heading": "The Signature Collection",
+        "promo_subtext": "Premium craftsmanship meets modern design — explore watches built to last generations",
+        "promo_button_text": "SHOP NOW",
+        "promo_button_link": "shopify:\/\/collections\/all",
+        "featured_heading": "Curated Collections",
+        "featured_subtitle": "Handpicked for the discerning collector",
+        "featured_collection": "all",
+        "video_heading": "Most Loved Bestsellers",
+        "newsletter_heading": "Join the Wristoza Circle",
+        "newsletter_text": "Be the first to discover new collections, exclusive offers, and the stories behind our timepieces."
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "premium_homepage"
   ]
 }

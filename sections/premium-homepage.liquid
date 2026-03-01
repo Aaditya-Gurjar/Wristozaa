@@ -1,0 +1,994 @@
+{{ 'premium-homepage.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign hero_collection = section.settings.hero_collection
+  assign trending_collection = section.settings.trending_collection
+  assign featured_collection = section.settings.featured_collection
+  assign new_arrivals_collection = section.settings.new_arrivals_collection
+-%}
+
+<!-- ========== HERO BANNER ========== -->
+<section class="ph-hero" id="ph-hero">
+  <div class="ph-hero__inner">
+    {%- if section.settings.hero_image != blank -%}
+      <img
+        src="{{ section.settings.hero_image | image_url: width: 1920 }}"
+        srcset="{{ section.settings.hero_image | image_url: width: 750 }} 750w,
+                {{ section.settings.hero_image | image_url: width: 1100 }} 1100w,
+                {{ section.settings.hero_image | image_url: width: 1500 }} 1500w,
+                {{ section.settings.hero_image | image_url: width: 1920 }} 1920w"
+        sizes="100vw"
+        alt="{{ section.settings.hero_heading | escape }}"
+        loading="eager"
+        class="ph-hero__image"
+        width="1920"
+        height="800"
+      >
+    {%- else -%}
+      <div class="ph-hero__placeholder"></div>
+    {%- endif -%}
+    <div class="ph-hero__overlay"></div>
+    <div class="ph-hero__content">
+      {%- if section.settings.hero_badge != blank -%}
+        <span class="ph-hero__badge">{{ section.settings.hero_badge }}</span>
+      {%- endif -%}
+      <h1 class="ph-hero__heading">{{ section.settings.hero_heading }}</h1>
+      <p class="ph-hero__subtext">{{ section.settings.hero_subtext }}</p>
+      {%- if section.settings.hero_button_text != blank -%}
+        <a href="{{ section.settings.hero_button_link }}" class="ph-hero__cta">
+          {{ section.settings.hero_button_text }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<!-- ========== SHOP BY CATEGORIES ========== -->
+<section class="ph-categories" id="ph-categories">
+  <div class="ph-container">
+    <h2 class="ph-section-title">{{ section.settings.categories_heading | default: 'Shop By Categories' }}</h2>
+    <div class="ph-categories__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'category' -%}
+          <a href="{{ block.settings.category_link }}" class="ph-category-card" {{ block.shopify_attributes }}>
+            <div class="ph-category-card__image-wrap">
+              {%- if block.settings.category_image != blank -%}
+                <img
+                  src="{{ block.settings.category_image | image_url: width: 400 }}"
+                  srcset="{{ block.settings.category_image | image_url: width: 200 }} 200w,
+                          {{ block.settings.category_image | image_url: width: 400 }} 400w"
+                  sizes="(max-width: 749px) 45vw, 200px"
+                  alt="{{ block.settings.category_name | escape }}"
+                  loading="lazy"
+                  class="ph-category-card__image"
+                  width="400"
+                  height="400"
+                >
+              {%- else -%}
+                {%- assign cat_slug = block.settings.category_name | handleize -%}
+                {%- assign cat_asset = 'cat-' | append: cat_slug | append: '.png' -%}
+                <img
+                  src="{{ cat_asset | asset_url }}"
+                  alt="{{ block.settings.category_name | escape }}"
+                  loading="lazy"
+                  class="ph-category-card__image"
+                  width="400"
+                  height="400"
+                >
+              {%- endif -%}
+            </div>
+            <span class="ph-category-card__name">{{ block.settings.category_name }}</span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <a href="{{ section.settings.categories_view_all_link | default: '/collections' }}" class="ph-view-all-link">
+      View all products ➔
+    </a>
+  </div>
+</section>
+
+<!-- ========== TRENDING NOW ========== -->
+<section class="ph-trending" id="ph-trending">
+  <div class="ph-container">
+    <div class="ph-trending__header">
+      <div>
+        <h2 class="ph-section-title ph-section-title--left">{{ section.settings.trending_heading | default: 'Trending Now' }}</h2>
+        <p class="ph-section-subtitle">{{ section.settings.trending_subtitle | default: 'Curated just for you!' }}</p>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="ph-filter-tabs" id="phFilterTabs">
+      <button class="ph-filter-tab ph-filter-tab--active" data-tab="all">All</button>
+      {%- if trending_collection != blank -%}
+        <button class="ph-filter-tab" data-tab="trending">Trending</button>
+      {%- endif -%}
+      {%- if new_arrivals_collection != blank -%}
+        <button class="ph-filter-tab" data-tab="new">New Arrivals</button>
+      {%- endif -%}
+      {%- if featured_collection != blank -%}
+        <button class="ph-filter-tab" data-tab="featured">Featured</button>
+      {%- endif -%}
+    </div>
+
+    <!-- Product Scrollers -->
+    <div class="ph-products-container" id="phProductsContainer">
+      {%- comment -%} ALL tab — shows trending collection or all products {%- endcomment -%}
+      <div class="ph-product-scroller ph-product-scroller--active" data-panel="all">
+        {%- assign show_collection = trending_collection | default: collections.all -%}
+        {%- for product in show_collection.products limit: 10 -%}
+          <div class="ph-product-card">
+            <a href="{{ product.url }}" class="ph-product-card__link">
+              <div class="ph-product-card__image-wrap">
+                {%- if product.featured_image != blank -%}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 400 }}"
+                    srcset="{{ product.featured_image | image_url: width: 200 }} 200w,
+                            {{ product.featured_image | image_url: width: 300 }} 300w,
+                            {{ product.featured_image | image_url: width: 400 }} 400w"
+                    sizes="(max-width: 749px) 45vw, 280px"
+                    alt="{{ product.title | escape }}"
+                    loading="lazy"
+                    class="ph-product-card__image"
+                    width="400"
+                    height="400"
+                  >
+                {%- endif -%}
+                {%- if product.available == false -%}
+                  <span class="ph-product-badge ph-product-badge--soldout">Sold Out</span>
+                {%- elsif product.compare_at_price > product.price -%}
+                  {%- assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+                  <span class="ph-product-badge ph-product-badge--sale">{{ discount }}% OFF</span>
+                {%- elsif product.tags contains 'new' -%}
+                  <span class="ph-product-badge ph-product-badge--new">NEW</span>
+                {%- endif -%}
+              </div>
+              <div class="ph-product-card__info">
+                {%- if product.metafields.custom.subtitle != blank -%}
+                  <span class="ph-product-card__subtitle">{{ product.metafields.custom.subtitle }}</span>
+                {%- endif -%}
+                <h3 class="ph-product-card__title">{{ product.title }}</h3>
+                <p class="ph-product-card__description">{{ product.metafields.descriptors.subtitle.value | default: product.description | strip_html | truncate: 50 }}</p>
+                <div class="ph-product-card__price">
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="ph-price--sale">{{ product.price | money }}</span>
+                    <span class="ph-price--compare">{{ product.compare_at_price | money }}</span>
+                  {%- else -%}
+                    <span class="ph-price--regular">{{ product.price | money }}</span>
+                  {%- endif -%}
+                </div>
+              </div>
+            </a>
+            {%- if product.available -%}
+              <form method="post" action="/cart/add" class="ph-product-card__form">
+                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                <button type="submit" class="ph-add-to-cart">Add to cart</button>
+              </form>
+            {%- else -%}
+              <button class="ph-add-to-cart ph-add-to-cart--disabled" disabled>Sold Out</button>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- if trending_collection != blank -%}
+        <div class="ph-product-scroller" data-panel="trending">
+          {%- for product in trending_collection.products limit: 10 -%}
+            <div class="ph-product-card">
+              <a href="{{ product.url }}" class="ph-product-card__link">
+                <div class="ph-product-card__image-wrap">
+                  {%- if product.featured_image != blank -%}
+                    <img
+                      src="{{ product.featured_image | image_url: width: 400 }}"
+                      srcset="{{ product.featured_image | image_url: width: 200 }} 200w,
+                              {{ product.featured_image | image_url: width: 300 }} 300w,
+                              {{ product.featured_image | image_url: width: 400 }} 400w"
+                      sizes="(max-width: 749px) 45vw, 280px"
+                      alt="{{ product.title | escape }}"
+                      loading="lazy"
+                      class="ph-product-card__image"
+                      width="400"
+                      height="400"
+                    >
+                  {%- endif -%}
+                  {%- if product.available == false -%}
+                    <span class="ph-product-badge ph-product-badge--soldout">Sold Out</span>
+                  {%- elsif product.compare_at_price > product.price -%}
+                    {%- assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+                    <span class="ph-product-badge ph-product-badge--sale">{{ discount }}% OFF</span>
+                  {%- endif -%}
+                </div>
+                <div class="ph-product-card__info">
+                  <h3 class="ph-product-card__title">{{ product.title }}</h3>
+                  <p class="ph-product-card__description">{{ product.metafields.descriptors.subtitle.value | default: product.description | strip_html | truncate: 50 }}</p>
+                  <div class="ph-product-card__price">
+                    {%- if product.compare_at_price > product.price -%}
+                      <span class="ph-price--sale">{{ product.price | money }}</span>
+                      <span class="ph-price--compare">{{ product.compare_at_price | money }}</span>
+                    {%- else -%}
+                      <span class="ph-price--regular">{{ product.price | money }}</span>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </a>
+              {%- if product.available -%}
+                <form method="post" action="/cart/add" class="ph-product-card__form">
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                  <button type="submit" class="ph-add-to-cart">Add to cart</button>
+                </form>
+              {%- else -%}
+                <button class="ph-add-to-cart ph-add-to-cart--disabled" disabled>Sold Out</button>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if new_arrivals_collection != blank -%}
+        <div class="ph-product-scroller" data-panel="new">
+          {%- for product in new_arrivals_collection.products limit: 10 -%}
+            <div class="ph-product-card">
+              <a href="{{ product.url }}" class="ph-product-card__link">
+                <div class="ph-product-card__image-wrap">
+                  {%- if product.featured_image != blank -%}
+                    <img
+                      src="{{ product.featured_image | image_url: width: 400 }}"
+                      srcset="{{ product.featured_image | image_url: width: 200 }} 200w,
+                              {{ product.featured_image | image_url: width: 300 }} 300w,
+                              {{ product.featured_image | image_url: width: 400 }} 400w"
+                      sizes="(max-width: 749px) 45vw, 280px"
+                      alt="{{ product.title | escape }}"
+                      loading="lazy"
+                      class="ph-product-card__image"
+                      width="400"
+                      height="400"
+                    >
+                  {%- endif -%}
+                  {%- if product.available == false -%}
+                    <span class="ph-product-badge ph-product-badge--soldout">Sold Out</span>
+                  {%- elsif product.compare_at_price > product.price -%}
+                    {%- assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+                    <span class="ph-product-badge ph-product-badge--sale">{{ discount }}% OFF</span>
+                  {%- endif -%}
+                </div>
+                <div class="ph-product-card__info">
+                  <h3 class="ph-product-card__title">{{ product.title }}</h3>
+                  <p class="ph-product-card__description">{{ product.metafields.descriptors.subtitle.value | default: product.description | strip_html | truncate: 50 }}</p>
+                  <div class="ph-product-card__price">
+                    {%- if product.compare_at_price > product.price -%}
+                      <span class="ph-price--sale">{{ product.price | money }}</span>
+                      <span class="ph-price--compare">{{ product.compare_at_price | money }}</span>
+                    {%- else -%}
+                      <span class="ph-price--regular">{{ product.price | money }}</span>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </a>
+              {%- if product.available -%}
+                <form method="post" action="/cart/add" class="ph-product-card__form">
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                  <button type="submit" class="ph-add-to-cart">Add to cart</button>
+                </form>
+              {%- else -%}
+                <button class="ph-add-to-cart ph-add-to-cart--disabled" disabled>Sold Out</button>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if featured_collection != blank -%}
+        <div class="ph-product-scroller" data-panel="featured">
+          {%- for product in featured_collection.products limit: 10 -%}
+            <div class="ph-product-card">
+              <a href="{{ product.url }}" class="ph-product-card__link">
+                <div class="ph-product-card__image-wrap">
+                  {%- if product.featured_image != blank -%}
+                    <img
+                      src="{{ product.featured_image | image_url: width: 400 }}"
+                      srcset="{{ product.featured_image | image_url: width: 200 }} 200w,
+                              {{ product.featured_image | image_url: width: 300 }} 300w,
+                              {{ product.featured_image | image_url: width: 400 }} 400w"
+                      sizes="(max-width: 749px) 45vw, 280px"
+                      alt="{{ product.title | escape }}"
+                      loading="lazy"
+                      class="ph-product-card__image"
+                      width="400"
+                      height="400"
+                    >
+                  {%- endif -%}
+                  {%- if product.available == false -%}
+                    <span class="ph-product-badge ph-product-badge--soldout">Sold Out</span>
+                  {%- elsif product.compare_at_price > product.price -%}
+                    {%- assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+                    <span class="ph-product-badge ph-product-badge--sale">{{ discount }}% OFF</span>
+                  {%- endif -%}
+                </div>
+                <div class="ph-product-card__info">
+                  <h3 class="ph-product-card__title">{{ product.title }}</h3>
+                  <p class="ph-product-card__description">{{ product.metafields.descriptors.subtitle.value | default: product.description | strip_html | truncate: 50 }}</p>
+                  <div class="ph-product-card__price">
+                    {%- if product.compare_at_price > product.price -%}
+                      <span class="ph-price--sale">{{ product.price | money }}</span>
+                      <span class="ph-price--compare">{{ product.compare_at_price | money }}</span>
+                    {%- else -%}
+                      <span class="ph-price--regular">{{ product.price | money }}</span>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </a>
+              {%- if product.available -%}
+                <form method="post" action="/cart/add" class="ph-product-card__form">
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                  <button type="submit" class="ph-add-to-cart">Add to cart</button>
+                </form>
+              {%- else -%}
+                <button class="ph-add-to-cart ph-add-to-cart--disabled" disabled>Sold Out</button>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<!-- ========== MOST LOVED BESTSELLERS (VIDEO) ========== -->
+{%- assign has_videos = false -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'video' -%}
+    {%- assign has_videos = true -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if has_videos -%}
+<section class="ph-video-bestsellers" id="ph-video-bestsellers">
+  <div class="ph-container">
+    <h2 class="ph-section-title ph-section-title--left">{{ section.settings.video_heading | default: 'Most Loved Bestsellers' }}</h2>
+    <div class="ph-video-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'video' -%}
+          <div class="ph-video-card" {{ block.shopify_attributes }}>
+            <div class="ph-video-card__media">
+              {%- if block.settings.video_url != blank -%}
+                <div class="ph-video-card__player" data-video-url="{{ block.settings.video_url }}">
+                  {%- if block.settings.video_thumbnail != blank -%}
+                    <img
+                      src="{{ block.settings.video_thumbnail | image_url: width: 600 }}"
+                      srcset="{{ block.settings.video_thumbnail | image_url: width: 300 }} 300w,
+                              {{ block.settings.video_thumbnail | image_url: width: 600 }} 600w"
+                      sizes="(max-width: 749px) 45vw, 300px"
+                      alt="{{ block.settings.video_title | escape }}"
+                      loading="lazy"
+                      class="ph-video-card__thumbnail"
+                      width="600"
+                      height="800"
+                    >
+                  {%- else -%}
+                    <div class="ph-video-card__placeholder-thumb"></div>
+                  {%- endif -%}
+                  <button class="ph-video-card__play" aria-label="Play video">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                  </button>
+                </div>
+              {%- elsif block.settings.video_thumbnail != blank -%}
+                <img
+                  src="{{ block.settings.video_thumbnail | image_url: width: 600 }}"
+                  srcset="{{ block.settings.video_thumbnail | image_url: width: 300 }} 300w,
+                          {{ block.settings.video_thumbnail | image_url: width: 600 }} 600w"
+                  sizes="(max-width: 749px) 45vw, 300px"
+                  alt="{{ block.settings.video_title | escape }}"
+                  loading="lazy"
+                  class="ph-video-card__thumbnail"
+                  width="600"
+                  height="800"
+                >
+                <button class="ph-video-card__play" aria-label="Play video">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                </button>
+              {%- else -%}
+                <div class="ph-video-card__placeholder-thumb"></div>
+                <button class="ph-video-card__play" aria-label="Play video">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                </button>
+              {%- endif -%}
+            </div>
+            {%- if block.settings.video_product_link != blank -%}
+              <a href="{{ block.settings.video_product_link }}" class="ph-video-card__shop-link">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+                Shop this video
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+<!-- ========== PROMOTIONAL BANNER ========== -->
+{%- if section.settings.promo_image != blank or section.settings.promo_heading != blank -%}
+<section class="ph-promo" id="ph-promo">
+  <div class="ph-promo__inner">
+    {%- if section.settings.promo_image != blank -%}
+      <img
+        src="{{ section.settings.promo_image | image_url: width: 1920 }}"
+        srcset="{{ section.settings.promo_image | image_url: width: 750 }} 750w,
+                {{ section.settings.promo_image | image_url: width: 1100 }} 1100w,
+                {{ section.settings.promo_image | image_url: width: 1920 }} 1920w"
+        sizes="100vw"
+        alt="{{ section.settings.promo_heading | escape }}"
+        loading="lazy"
+        class="ph-promo__image"
+        width="1920"
+        height="500"
+      >
+    {%- else -%}
+      <div class="ph-promo__placeholder"></div>
+    {%- endif -%}
+    <div class="ph-promo__overlay"></div>
+    <div class="ph-promo__content">
+      {%- if section.settings.promo_label != blank -%}
+        <span class="ph-promo__label">{{ section.settings.promo_label }}</span>
+      {%- endif -%}
+      <h2 class="ph-promo__heading">{{ section.settings.promo_heading }}</h2>
+      <p class="ph-promo__subtext">{{ section.settings.promo_subtext }}</p>
+      {%- if section.settings.promo_button_text != blank -%}
+        <a href="{{ section.settings.promo_button_link }}" class="ph-promo__cta">
+          {{ section.settings.promo_button_text }} &raquo;
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+<!-- ========== FEATURED PRODUCTS / CURATED SETS ========== -->
+{%- if featured_collection != blank -%}
+<section class="ph-featured" id="ph-featured">
+  <div class="ph-container">
+    <div class="ph-featured__header">
+      <div>
+        <h2 class="ph-section-title ph-section-title--left">{{ section.settings.featured_heading | default: 'Curated Collections' }}</h2>
+        <p class="ph-section-subtitle">{{ section.settings.featured_subtitle | default: 'Handpicked for the discerning collector' }}</p>
+      </div>
+      <a href="{{ featured_collection.url }}" class="ph-see-all">See all</a>
+    </div>
+    <div class="ph-product-scroller ph-product-scroller--active">
+      {%- for product in featured_collection.products limit: 10 -%}
+        <div class="ph-product-card">
+          <a href="{{ product.url }}" class="ph-product-card__link">
+            <div class="ph-product-card__image-wrap">
+              {%- if product.featured_image != blank -%}
+                <img
+                  src="{{ product.featured_image | image_url: width: 400 }}"
+                  srcset="{{ product.featured_image | image_url: width: 200 }} 200w,
+                          {{ product.featured_image | image_url: width: 300 }} 300w,
+                          {{ product.featured_image | image_url: width: 400 }} 400w"
+                  sizes="(max-width: 749px) 45vw, 280px"
+                  alt="{{ product.title | escape }}"
+                  loading="lazy"
+                  class="ph-product-card__image"
+                  width="400"
+                  height="400"
+                >
+              {%- endif -%}
+              {%- if product.compare_at_price > product.price -%}
+                {%- assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+                <span class="ph-product-badge ph-product-badge--sale">{{ discount }}% OFF</span>
+              {%- endif -%}
+            </div>
+            <div class="ph-product-card__info">
+              <h3 class="ph-product-card__title">{{ product.title }}</h3>
+              <p class="ph-product-card__description">{{ product.metafields.descriptors.subtitle.value | default: product.description | strip_html | truncate: 50 }}</p>
+              <div class="ph-product-card__price">
+                {%- if product.compare_at_price > product.price -%}
+                  <span class="ph-price--sale">{{ product.price | money }}</span>
+                  <span class="ph-price--compare">{{ product.compare_at_price | money }}</span>
+                {%- else -%}
+                  <span class="ph-price--regular">{{ product.price | money }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+          </a>
+          {%- if product.available -%}
+            <form method="post" action="/cart/add" class="ph-product-card__form">
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+              <button type="submit" class="ph-add-to-cart">Add to cart</button>
+            </form>
+          {%- else -%}
+            <button class="ph-add-to-cart ph-add-to-cart--disabled" disabled>Sold Out</button>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+<!-- ========== BRAND PROMISE ========== -->
+<section class="ph-promise" id="ph-promise">
+  <div class="ph-container">
+    <div class="ph-promise__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'promise' -%}
+          <div class="ph-promise__item" {{ block.shopify_attributes }}>
+            <div class="ph-promise__icon">
+              {%- case block.settings.promise_icon -%}
+                {%- when 'shipping' -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                {%- when 'warranty' -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                {%- when 'return' -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                {%- when 'authentic' -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                {%- when 'gift' -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+                {%- else -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              {%- endcase -%}
+            </div>
+            <div class="ph-promise__text">
+              <strong>{{ block.settings.promise_title }}</strong>
+              <span>{{ block.settings.promise_description }}</span>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<!-- ========== NEWSLETTER ========== -->
+<section class="ph-newsletter" id="ph-newsletter">
+  <div class="ph-container">
+    <div class="ph-newsletter__inner">
+      <h2 class="ph-newsletter__heading">{{ section.settings.newsletter_heading | default: 'Join the Wristoza Circle' }}</h2>
+      <p class="ph-newsletter__text">{{ section.settings.newsletter_text | default: 'Be the first to discover new collections, exclusive offers, and the stories behind our timepieces.' }}</p>
+      {%- form 'customer', id: 'ph-newsletter-form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="ph-newsletter__form">
+          <input
+            type="email"
+            name="contact[email]"
+            id="ph-newsletter-email"
+            placeholder="Enter your email address"
+            required
+            class="ph-newsletter__input"
+            autocomplete="email"
+          >
+          <button type="submit" class="ph-newsletter__submit">Subscribe</button>
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+<!-- ========== MOBILE BOTTOM NAV ========== -->
+<nav class="ph-bottom-nav" id="phBottomNav">
+  <a href="/" class="ph-bottom-nav__item ph-bottom-nav__item--active">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+    <span>Home</span>
+  </a>
+  <a href="/collections" class="ph-bottom-nav__item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+    <span>Categories</span>
+  </a>
+  <a href="/account" class="ph-bottom-nav__item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    <span>Account</span>
+  </a>
+  <a href="/cart" class="ph-bottom-nav__item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+    <span>Cart</span>
+  </a>
+</nav>
+
+<!-- ========== FILTER TABS JS ========== -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const tabs = document.querySelectorAll('.ph-filter-tab');
+    const panels = document.querySelectorAll('.ph-product-scroller');
+
+    tabs.forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        const target = this.getAttribute('data-tab');
+
+        tabs.forEach(function(t) { t.classList.remove('ph-filter-tab--active'); });
+        this.classList.add('ph-filter-tab--active');
+
+        panels.forEach(function(panel) {
+          if (panel.getAttribute('data-panel') === target) {
+            panel.classList.add('ph-product-scroller--active');
+          } else {
+            panel.classList.remove('ph-product-scroller--active');
+          }
+        });
+      });
+    });
+
+    // Add to cart AJAX
+    document.querySelectorAll('.ph-product-card__form').forEach(function(form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var btn = this.querySelector('.ph-add-to-cart');
+        var originalText = btn.textContent;
+        btn.textContent = 'Adding...';
+        btn.disabled = true;
+
+        fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: 'id=' + this.querySelector('input[name="id"]').value + '&quantity=1'
+        })
+        .then(function(r) { return r.json(); })
+        .then(function() {
+          btn.textContent = 'Added ✓';
+          setTimeout(function() {
+            btn.textContent = originalText;
+            btn.disabled = false;
+          }, 1500);
+        })
+        .catch(function() {
+          btn.textContent = 'Error';
+          setTimeout(function() {
+            btn.textContent = originalText;
+            btn.disabled = false;
+          }, 1500);
+        });
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Premium Homepage",
+  "tag": "div",
+  "class": "premium-homepage",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "text",
+      "id": "hero_badge",
+      "label": "Hero Badge Text",
+      "default": "PREMIUM COLLECTION"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Hero Heading",
+      "default": "Timeless Precision, Modern Elegance"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtext",
+      "label": "Hero Subtext",
+      "default": "Discover our curated collection of luxury timepieces"
+    },
+    {
+      "type": "text",
+      "id": "hero_button_text",
+      "label": "Hero Button Text",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "hero_button_link",
+      "label": "Hero Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Categories Section"
+    },
+    {
+      "type": "text",
+      "id": "categories_heading",
+      "label": "Categories Heading",
+      "default": "Shop By Categories"
+    },
+    {
+      "type": "url",
+      "id": "categories_view_all_link",
+      "label": "View All Link"
+    },
+    {
+      "type": "header",
+      "content": "Trending Section"
+    },
+    {
+      "type": "text",
+      "id": "trending_heading",
+      "label": "Trending Heading",
+      "default": "Trending Now"
+    },
+    {
+      "type": "text",
+      "id": "trending_subtitle",
+      "label": "Trending Subtitle",
+      "default": "Curated just for you!"
+    },
+    {
+      "type": "collection",
+      "id": "trending_collection",
+      "label": "Trending / Main Collection"
+    },
+    {
+      "type": "collection",
+      "id": "new_arrivals_collection",
+      "label": "New Arrivals Collection"
+    },
+    {
+      "type": "header",
+      "content": "Promotional Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_image",
+      "label": "Promo Banner Image"
+    },
+    {
+      "type": "text",
+      "id": "promo_label",
+      "label": "Promo Label",
+      "default": "LIMITED EDITION"
+    },
+    {
+      "type": "text",
+      "id": "promo_heading",
+      "label": "Promo Heading",
+      "default": "The Signature Collection"
+    },
+    {
+      "type": "textarea",
+      "id": "promo_subtext",
+      "label": "Promo Subtext",
+      "default": "Premium craftsmanship meets modern design"
+    },
+    {
+      "type": "text",
+      "id": "promo_button_text",
+      "label": "Promo Button Text",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "promo_button_link",
+      "label": "Promo Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Featured / Curated Section"
+    },
+    {
+      "type": "text",
+      "id": "featured_heading",
+      "label": "Featured Heading",
+      "default": "Curated Collections"
+    },
+    {
+      "type": "text",
+      "id": "featured_subtitle",
+      "label": "Featured Subtitle",
+      "default": "Handpicked for the discerning collector"
+    },
+    {
+      "type": "collection",
+      "id": "featured_collection",
+      "label": "Featured Collection"
+    },
+    {
+      "type": "collection",
+      "id": "hero_collection",
+      "label": "Hero Collection (unused, reserved)"
+    },
+    {
+      "type": "header",
+      "content": "Video Bestsellers"
+    },
+    {
+      "type": "text",
+      "id": "video_heading",
+      "label": "Video Section Heading",
+      "default": "Most Loved Bestsellers"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter Heading",
+      "default": "Join the Wristoza Circle"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_text",
+      "label": "Newsletter Text",
+      "default": "Be the first to discover new collections, exclusive offers, and the stories behind our timepieces."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "category_name",
+          "label": "Category Name",
+          "default": "Watches"
+        },
+        {
+          "type": "image_picker",
+          "id": "category_image",
+          "label": "Category Image"
+        },
+        {
+          "type": "url",
+          "id": "category_link",
+          "label": "Category Link"
+        }
+      ]
+    },
+    {
+      "type": "promise",
+      "name": "Brand Promise",
+      "settings": [
+        {
+          "type": "select",
+          "id": "promise_icon",
+          "label": "Icon",
+          "options": [
+            { "value": "shipping", "label": "Free Shipping" },
+            { "value": "warranty", "label": "Warranty" },
+            { "value": "return", "label": "Easy Returns" },
+            { "value": "authentic", "label": "Authentic" },
+            { "value": "gift", "label": "Gift Wrapping" }
+          ],
+          "default": "shipping"
+        },
+        {
+          "type": "text",
+          "id": "promise_title",
+          "label": "Title",
+          "default": "Free Shipping"
+        },
+        {
+          "type": "text",
+          "id": "promise_description",
+          "label": "Description",
+          "default": "On orders above ₹5,000"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "Video Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "video_title",
+          "label": "Video Title",
+          "default": "Watch Review"
+        },
+        {
+          "type": "image_picker",
+          "id": "video_thumbnail",
+          "label": "Video Thumbnail"
+        },
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "Video URL (YouTube/Vimeo)"
+        },
+        {
+          "type": "url",
+          "id": "video_product_link",
+          "label": "Shop Product Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Premium Homepage",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "category_name": "Chronograph"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "category_name": "Minimalist"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "category_name": "Automatic"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "category_name": "Dress Watch"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "category_name": "Dive Watch"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "category_name": "Sport"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "category_name": "Limited Edition"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "category_name": "New Arrivals"
+          }
+        },
+        {
+          "type": "promise",
+          "settings": {
+            "promise_icon": "shipping",
+            "promise_title": "Free Shipping",
+            "promise_description": "On orders above ₹5,000"
+          }
+        },
+        {
+          "type": "promise",
+          "settings": {
+            "promise_icon": "warranty",
+            "promise_title": "2-Year Warranty",
+            "promise_description": "Official manufacturer warranty"
+          }
+        },
+        {
+          "type": "promise",
+          "settings": {
+            "promise_icon": "return",
+            "promise_title": "Easy Returns",
+            "promise_description": "30-day hassle-free returns"
+          }
+        },
+        {
+          "type": "promise",
+          "settings": {
+            "promise_icon": "authentic",
+            "promise_title": "100% Authentic",
+            "promise_description": "Every watch is genuine"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
